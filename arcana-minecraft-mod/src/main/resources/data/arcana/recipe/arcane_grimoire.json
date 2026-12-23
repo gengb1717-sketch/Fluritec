@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GAG",
+    " B ",
+    "GAG"
+  ],
+  "key": {
+    "G": { "item": "minecraft:glow_ink_sac" },
+    "A": { "item": "minecraft:amethyst_shard" },
+    "B": { "item": "minecraft:book" }
+  },
+  "result": {
+    "item": "arcana:arcane_grimoire",
+    "count": 1
+  }
+}
