@@ -25,7 +25,9 @@ public final class GrimoireScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        renderBackground(context, mouseX, mouseY, delta);
+        // Deliberately avoid Minecraft's blurred background pass: all grimoire typography
+        // and rune geometry stays pixel-sharp, even with shader packs enabled.
+        context.fill(0, 0, width, height, 0xA6070B16);
         panelX = (width - PANEL_W) / 2;
         panelY = (height - PANEL_H) / 2;
 
@@ -75,8 +77,10 @@ public final class GrimoireScreen extends Screen {
         int rightX = panelX + 207;
         int top = panelY + 48;
         int accent = 0xFF000000 | spell.color();
-        context.fill(rightX, top, panelX + PANEL_W - 15, panelY + PANEL_H - 42, 0x8F111D31);
+        context.fill(rightX, top, panelX + PANEL_W - 15, panelY + PANEL_H - 42, 0xF00B1425);
         context.fill(rightX, top, rightX + 2, panelY + PANEL_H - 42, accent);
+        context.fill(rightX + 12, top + 12, panelX + PANEL_W - 27, top + 13, 0xFF263B59);
+        context.fill(rightX + 12, panelY + PANEL_H - 55, panelX + PANEL_W - 27, panelY + PANEL_H - 54, 0xFF263B59);
 
         drawSigil(context, rightX + 113, top + 76, spell.color());
         context.drawCenteredTextWithShadow(textRenderer, spell.school(), rightX + 113, top + 138, accent);

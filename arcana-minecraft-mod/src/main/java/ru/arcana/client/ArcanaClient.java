@@ -14,6 +14,7 @@ import org.lwjgl.glfw.GLFW;
 import ru.arcana.ArcanaMod;
 import ru.arcana.client.mixin.GameRendererAccessor;
 import ru.arcana.client.screen.GrimoireScreen;
+import ru.arcana.client.vfx.ArcanaVfx;
 import ru.arcana.item.ArcanaItems;
 import ru.arcana.magic.ArcanaSpell;
 
@@ -34,10 +35,13 @@ public final class ArcanaClient implements ClientModInitializer {
         UseItemCallback.EVENT.register((player, world, hand) -> {
             var stack = player.getStackInHand(hand);
             if (world.isClient && stack.isOf(ArcanaItems.ARCANE_GRIMOIRE)) {
+                ArcanaVfx.trigger(clientSelected);
                 pulseShader();
             }
             return TypedActionResult.pass(stack);
         });
+
+        ArcanaVfx.register();
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openGrimoire.wasPressed()) {
