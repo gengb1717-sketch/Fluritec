@@ -1,3 +1,4 @@
+
 package ru.arcana.magic;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -20,12 +21,19 @@ public final class ArcanaCommands {
                                         .executes(context -> {
                                             String id = StringArgumentType.getString(context, "spell");
                                             ArcanaSpell spell = ArcanaSpell.byId(id);
+
                                             if (!spell.id().equals(id)) {
-                                                context.getSource().sendError(Text.literal("Неизвестная школа. Открой фолиант клавишей B."));
+                                                context.getSource().sendError(
+                                                        Text.literal("Неизвестная школа. Открой фолиант клавишей B.")
+                                                );
                                                 return 0;
                                             }
+
                                             MagicEngine.select(context.getSource().getPlayer(), spell);
-                                            context.getSource().sendFeedback(() -> Text.literal("Выбрано заклинание: " + spell.name()), false);
+                                            context.getSource().sendFeedback(
+                                                    () -> Text.literal("Выбрано заклинание: " + spell.name()),
+                                                    false
+                                            );
                                             return 1;
                                         }))));
     }
