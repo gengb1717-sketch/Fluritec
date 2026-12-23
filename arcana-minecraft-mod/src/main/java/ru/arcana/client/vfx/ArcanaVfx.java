@@ -175,13 +175,25 @@ public final class ArcanaVfx {
             Vec3d top = new Vec3d(c.x + x, c.y + y + h, c.z + z);
             Vec3d bottom = new Vec3d(c.x + x, c.y + y - h, c.z + z);
             Vec3d[] around = new Vec3d[4];
+            // Build all four side vertices first. Drawing an edge inside this loop
+            // reads around[k + 1] before it has been initialized, causing a client NPE.
             for (int k = 0; k < 4; k++) {
                 double q = angle + k * Math.PI / 2.0;
-                around[k] = new Vec3d(c.x + x + Math.cos(q) * w, c.y + y, c.z + z + Math.sin(q) * w);
-                line(out, m, top.x, top.y, top.z, around[k].x, around[k].y, around[k].z, 220, 250, 255, a);
-                line(out, m, bottom.x, bottom.y, bottom.z, around[k].x, around[k].y, around[k].z, r, g, b, a);
+                around[k] = new Vec3d(
+                        c.x + x + Math.cos(q) * w,
+                        c.y + y,
+                        c.z + z + Math.sin(q) * w
+                );
+            }
+            for (int k = 0; k < 4; k++) {
+                Vec3d vertex = around[k];
                 Vec3d next = around[(k + 1) % 4];
-                line(out, m, around[k].x, around[k].y, around[k].z, next.x, next.y, next.z, r, g, b, a);
+                line(out, m, top.x, top.y, top.z,
+                        vertex.x, vertex.y, vertex.z, 220, 250, 255, a);
+                line(out, m, bottom.x, bottom.y, bottom.z,
+                        vertex.x, vertex.y, vertex.z, r, g, b, a);
+                line(out, m, vertex.x, vertex.y, vertex.z,
+                        next.x, next.y, next.z, r, g, b, a);
             }
         }
     }

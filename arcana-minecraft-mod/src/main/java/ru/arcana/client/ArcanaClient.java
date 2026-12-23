@@ -9,10 +9,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.util.TypedActionResult;
-import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
-import ru.arcana.ArcanaMod;
-import ru.arcana.client.mixin.GameRendererAccessor;
 import ru.arcana.client.screen.GrimoireScreen;
 import ru.arcana.client.vfx.ArcanaVfx;
 import ru.arcana.item.ArcanaItems;
@@ -20,7 +17,6 @@ import ru.arcana.magic.ArcanaSpell;
 
 public final class ArcanaClient implements ClientModInitializer {
     private static KeyBinding openGrimoire;
-    private static int shaderTicks;
     private static ArcanaSpell clientSelected = ArcanaSpell.ALL.getFirst();
 
     @Override
@@ -36,7 +32,6 @@ public final class ArcanaClient implements ClientModInitializer {
             var stack = player.getStackInHand(hand);
             if (world.isClient && stack.isOf(ArcanaItems.ARCANE_GRIMOIRE)) {
                 ArcanaVfx.trigger(clientSelected);
-                pulseShader();
             }
             return TypedActionResult.pass(stack);
         });
@@ -47,11 +42,7 @@ public final class ArcanaClient implements ClientModInitializer {
             while (openGrimoire.wasPressed()) {
                 if (client.player != null && client.currentScreen == null) {
                     client.setScreen(new GrimoireScreen());
-                    pulseShader();
                 }
-            }
-            if (shaderTicks > 0 && --shaderTicks == 0) {
-                client.gameRenderer.disablePostProcessor();
             }
         });
 
@@ -77,22 +68,9 @@ public final class ArcanaClient implements ClientModInitializer {
         if (client.player != null && client.player.networkHandler != null) {
             client.player.networkHandler.sendChatCommand("arcana select " + spell.id());
         }
-        pulseShader();
     }
 
     public static ArcanaSpell getSelected() {
         return clientSelected;
-    }
-
-    public static void pulseShader() {
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (client.world == null) return;
-        try {
-            ((GameRendererAccessor) client.gameRenderer).arcana$loadPostProcessor(Identifier.of(ArcanaMod.MOD_ID, "arcane_veil"));
-            shaderTicks = 42;
-        } catch (RuntimeException ignored) {
-            // If a third-party renderer disables vanilla post effects, the procedural HUD and particles still work.
-            shaderTicks = 0;
-        }
     }
 }

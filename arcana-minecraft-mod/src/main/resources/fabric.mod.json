@@ -4,14 +4,19 @@
   "version": "${version}",
   "name": "Arcana — Искусство магии",
   "description": "Магический фолиант, пять школ полезной магии, процедурные эффекты и рунический интерфейс.",
-  "authors": ["Arcana Team"],
+  "authors": [
+    "Arcana Team"
+  ],
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["ru.arcana.ArcanaMod"],
-    "client": ["ru.arcana.client.ArcanaClient"]
+    "main": [
+      "ru.arcana.ArcanaMod"
+    ],
+    "client": [
+      "ru.arcana.client.ArcanaClient"
+    ]
   },
-  "mixins": ["arcana.mixins.json"],
   "depends": {
     "fabricloader": ">=0.16.14",
     "minecraft": "1.21.1",
